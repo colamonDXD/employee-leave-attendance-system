@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "Employee Leave and Attendance Administration System",
+    "description": "REST API collection for the Spring Boot backend. Base URL variable: {{baseUrl}} (default http://localhost:8080/api).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Departments",
+      "item": [
+        { "name": "List Departments", "request": { "method": "GET", "url": "{{baseUrl}}/departments" } },
+        { "name": "Get Department By Id", "request": { "method": "GET", "url": "{{baseUrl}}/departments/1" } },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/departments",
+            "body": { "mode": "raw", "raw": "{\n  \"departmentCode\": \"OPS\",\n  \"departmentName\": \"Operations\",\n  \"location\": \"Chennai\",\n  \"active\": true\n}" }
+          }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/departments/1",
+            "body": { "mode": "raw", "raw": "{\n  \"departmentCode\": \"HR\",\n  \"departmentName\": \"Human Resources\",\n  \"location\": \"Bengaluru\",\n  \"active\": true\n}" }
+          }
+        },
+        { "name": "Deactivate Department", "request": { "method": "PATCH", "url": "{{baseUrl}}/departments/1/deactivate" } },
+        { "name": "Delete Department", "request": { "method": "DELETE", "url": "{{baseUrl}}/departments/1" } }
+      ]
+    },
+    {
+      "name": "Leave Types",
+      "item": [
+        { "name": "List Leave Types", "request": { "method": "GET", "url": "{{baseUrl}}/leave-types" } },
+        { "name": "Get Leave Type By Id", "request": { "method": "GET", "url": "{{baseUrl}}/leave-types/1" } },
+        {
+          "name": "Create Leave Type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-types",
+            "body": { "mode": "raw", "raw": "{\n  \"leaveTypeCode\": \"COMP\",\n  \"leaveTypeName\": \"Compensatory Off\",\n  \"maxDaysAllowed\": 6,\n  \"active\": true\n}" }
+          }
+        },
+        {
+          "name": "Update Leave Type",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-types/1",
+            "body": { "mode": "raw", "raw": "{\n  \"leaveTypeCode\": \"CL\",\n  \"leaveTypeName\": \"Casual Leave\",\n  \"maxDaysAllowed\": 12,\n  \"active\": true\n}" }
+          }
+        },
+        { "name": "Deactivate Leave Type", "request": { "method": "PATCH", "url": "{{baseUrl}}/leave-types/1/deactivate" } }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        { "name": "List Employees", "request": { "method": "GET", "url": "{{baseUrl}}/employees" } },
+        { "name": "List Employees By Department", "request": { "method": "GET", "url": "{{baseUrl}}/employees?departmentId=2" } },
+        { "name": "Get Employee By Id", "request": { "method": "GET", "url": "{{baseUrl}}/employees/1" } },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/employees",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeCode\": \"EMP010\",\n  \"firstName\": \"Vikram\",\n  \"lastName\": \"Rao\",\n  \"email\": \"vikram.rao@example.com\",\n  \"designation\": \"Business Analyst\",\n  \"dateOfJoining\": \"2024-05-01\",\n  \"departmentId\": 2,\n  \"active\": true\n}" }
+          }
+        },
+        {
+          "name": "Create Employee - Invalid Email (validation demo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/employees",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeCode\": \"EMP011\",\n  \"firstName\": \"Bad\",\n  \"lastName\": \"Email\",\n  \"email\": \"not-an-email\",\n  \"dateOfJoining\": \"2024-01-01\",\n  \"departmentId\": 1\n}" }
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/employees/1",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeCode\": \"EMP001\",\n  \"firstName\": \"Ananya\",\n  \"lastName\": \"Sharma\",\n  \"email\": \"ananya.sharma@example.com\",\n  \"designation\": \"HR Manager\",\n  \"dateOfJoining\": \"2021-03-01\",\n  \"departmentId\": 1,\n  \"active\": true\n}" }
+          }
+        },
+        { "name": "Deactivate Employee", "request": { "method": "PATCH", "url": "{{baseUrl}}/employees/1/deactivate" } },
+        { "name": "Delete Employee", "request": { "method": "DELETE", "url": "{{baseUrl}}/employees/1" } }
+      ]
+    },
+    {
+      "name": "Leave Requests",
+      "item": [
+        { "name": "List Leave Requests", "request": { "method": "GET", "url": "{{baseUrl}}/leave-requests" } },
+        { "name": "List Leave Requests By Employee", "request": { "method": "GET", "url": "{{baseUrl}}/leave-requests?employeeId=2" } },
+        { "name": "List Leave Requests By Status", "request": { "method": "GET", "url": "{{baseUrl}}/leave-requests?status=PENDING" } },
+        { "name": "Get Leave Request By Id", "request": { "method": "GET", "url": "{{baseUrl}}/leave-requests/1" } },
+        {
+          "name": "Create Leave Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-requests",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 2,\n  \"leaveTypeId\": 2,\n  \"startDate\": \"2027-01-05\",\n  \"endDate\": \"2027-01-06\",\n  \"reason\": \"Medical appointment\"\n}" }
+          }
+        },
+        {
+          "name": "Create Leave Request - Overlapping (business rule demo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-requests",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 2,\n  \"leaveTypeId\": 1,\n  \"startDate\": \"2026-12-10\",\n  \"endDate\": \"2026-12-10\",\n  \"reason\": \"Duplicate test\"\n}" }
+          }
+        },
+        {
+          "name": "Update Leave Request (PENDING only)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-requests/1",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 2,\n  \"leaveTypeId\": 1,\n  \"startDate\": \"2026-12-10\",\n  \"endDate\": \"2026-12-12\",\n  \"reason\": \"Personal work (extended)\"\n}" }
+          }
+        },
+        {
+          "name": "Approve Leave Request",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-requests/1/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"APPROVED\",\n  \"remarks\": \"Approved by manager\",\n  \"approvedBy\": \"Ananya Sharma\"\n}" }
+          }
+        },
+        {
+          "name": "Reject Leave Request",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-requests/1/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"REJECTED\",\n  \"remarks\": \"Insufficient notice\",\n  \"approvedBy\": \"Ananya Sharma\"\n}" }
+          }
+        },
+        {
+          "name": "Cancel Leave Request",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/leave-requests/1/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CANCELLED\",\n  \"remarks\": \"Employee withdrew request\"\n}" }
+          }
+        },
+        { "name": "Delete Leave Request (PENDING only)", "request": { "method": "DELETE", "url": "{{baseUrl}}/leave-requests/1" } }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        { "name": "List Attendance", "request": { "method": "GET", "url": "{{baseUrl}}/attendance" } },
+        { "name": "List Attendance By Employee", "request": { "method": "GET", "url": "{{baseUrl}}/attendance?employeeId=2" } },
+        { "name": "List Attendance By Date", "request": { "method": "GET", "url": "{{baseUrl}}/attendance?date=2026-12-01" } },
+        { "name": "List Attendance By Employee + Date Range", "request": { "method": "GET", "url": "{{baseUrl}}/attendance?employeeId=2&from=2026-12-01&to=2026-12-31" } },
+        { "name": "Get Attendance By Id", "request": { "method": "GET", "url": "{{baseUrl}}/attendance/1" } },
+        {
+          "name": "Mark Attendance",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/attendance",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 1,\n  \"attendanceDate\": \"2026-12-02\",\n  \"status\": \"PRESENT\",\n  \"checkInTime\": \"09:00:00\",\n  \"checkOutTime\": \"18:00:00\"\n}" }
+          }
+        },
+        {
+          "name": "Mark Attendance - Duplicate (business rule demo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/attendance",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 1,\n  \"attendanceDate\": \"2026-12-02\",\n  \"status\": \"ABSENT\"\n}" }
+          }
+        },
+        {
+          "name": "Update Attendance",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/attendance/1",
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 1,\n  \"attendanceDate\": \"2026-12-02\",\n  \"status\": \"HALF_DAY\",\n  \"checkInTime\": \"09:00:00\",\n  \"checkOutTime\": \"13:00:00\",\n  \"remarks\": \"Left early\"\n}" }
+          }
+        },
+        { "name": "Delete Attendance", "request": { "method": "DELETE", "url": "{{baseUrl}}/attendance/1" } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Dashboard Summary", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" } }
+      ]
+    }
+  ]
+}

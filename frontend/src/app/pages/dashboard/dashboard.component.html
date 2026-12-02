@@ -1,0 +1,125 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="page-title mb-0">Dashboard</h2>
+  <button class="btn btn-outline-secondary btn-sm" (click)="load()">
+    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+  </button>
+</div>
+
+@if (loading) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+} @else if (summary) {
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Departments</div>
+          <div class="stat-value text-primary">{{ summary.totalDepartments }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Employees (Active)</div>
+          <div class="stat-value text-dark">{{ summary.totalEmployees }} <span class="fs-6 text-muted">/ {{ summary.activeEmployees }} active</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Pending Leave Requests</div>
+          <div class="stat-value text-warning">{{ summary.pendingLeaveRequests }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Approved Leaves (This Month)</div>
+          <div class="stat-value text-success">{{ summary.approvedLeaveRequestsThisMonth }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12">
+      <h5 class="mb-2">Today's Attendance Summary</h5>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 border-start border-success border-4">
+        <div class="card-body">
+          <div class="text-muted small">Present</div>
+          <div class="stat-value">{{ summary.todayPresentCount }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 border-start border-danger border-4">
+        <div class="card-body">
+          <div class="text-muted small">Absent</div>
+          <div class="stat-value">{{ summary.todayAbsentCount }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 border-start border-warning border-4">
+        <div class="card-body">
+          <div class="text-muted small">Half Day</div>
+          <div class="stat-value">{{ summary.todayHalfDayCount }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card stat-card h-100 border-start border-info border-4">
+        <div class="card-body">
+          <div class="text-muted small">On Leave</div>
+          <div class="stat-value">{{ summary.todayOnLeaveCount }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Recent Pending Leave Requests</span>
+      <a routerLink="/leave-requests" class="small">View all &rarr;</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Leave Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Days</th>
+            <th>Applied On</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (lr of summary.recentPendingLeaveRequests; track lr.leaveRequestId) {
+            <tr>
+              <td>{{ lr.employeeName }} <span class="text-muted small">({{ lr.employeeCode }})</span></td>
+              <td>{{ lr.leaveTypeName }}</td>
+              <td>{{ lr.startDate }}</td>
+              <td>{{ lr.endDate }}</td>
+              <td>{{ lr.numberOfDays }}</td>
+              <td>{{ lr.appliedDate }}</td>
+              <td><span class="badge badge-status" [ngClass]="'badge-' + lr.status">{{ lr.status }}</span></td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center text-muted py-3">No pending leave requests.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

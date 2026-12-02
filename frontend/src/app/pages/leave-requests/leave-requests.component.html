@@ -1,0 +1,134 @@
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h2 class="page-title mb-0">Leave Requests</h2>
+  <div class="d-flex gap-2 align-items-center flex-wrap">
+    <select class="form-select form-select-sm" style="width: auto;" [(ngModel)]="filterEmployeeId" (ngModelChange)="onFilterChange()" name="empFilter">
+      <option [ngValue]="null">All Employees</option>
+      @for (e of employees; track e.employeeId) {
+        <option [ngValue]="e.employeeId">{{ e.fullName || (e.firstName + ' ' + e.lastName) }}</option>
+      }
+    </select>
+    <select class="form-select form-select-sm" style="width: auto;" [(ngModel)]="filterStatus" (ngModelChange)="onFilterChange()" name="statusFilter">
+      <option [ngValue]="null">All Statuses</option>
+      @for (s of statuses; track s) {
+        <option [ngValue]="s">{{ s }}</option>
+      }
+    </select>
+    <button class="btn btn-primary btn-sm" (click)="openCreate()">
+      <i class="bi bi-plus-lg me-1"></i>Apply for Leave
+    </button>
+  </div>
+</div>
+
+@if (showForm) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ editingId ? 'Edit Leave Request' : 'New Leave Request' }}</h5>
+      <form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Employee <span class="required-asterisk">*</span></label>
+          <select class="form-select" formControlName="employeeId">
+            <option [ngValue]="null" disabled>Select employee</option>
+            @for (e of employees; track e.employeeId) {
+              <option [ngValue]="e.employeeId">{{ e.fullName || (e.firstName + ' ' + e.lastName) }}</option>
+            }
+          </select>
+          @if (form.controls.employeeId.touched && form.controls.employeeId.invalid) {
+            <div class="text-danger small">Required.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Leave Type <span class="required-asterisk">*</span></label>
+          <select class="form-select" formControlName="leaveTypeId">
+            <option [ngValue]="null" disabled>Select leave type</option>
+            @for (lt of leaveTypes; track lt.leaveTypeId) {
+              <option [ngValue]="lt.leaveTypeId">{{ lt.leaveTypeName }} (max {{ lt.maxDaysAllowed }}/yr)</option>
+            }
+          </select>
+          @if (form.controls.leaveTypeId.touched && form.controls.leaveTypeId.invalid) {
+            <div class="text-danger small">Required.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Start Date <span class="required-asterisk">*</span></label>
+          <input type="date" class="form-control" formControlName="startDate">
+          @if (form.controls.startDate.touched && form.controls.startDate.invalid) {
+            <div class="text-danger small">Required.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">End Date <span class="required-asterisk">*</span></label>
+          <input type="date" class="form-control" formControlName="endDate">
+          @if (form.controls.endDate.touched && form.controls.endDate.invalid) {
+            <div class="text-danger small">Required.</div>
+          }
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Reason <span class="required-asterisk">*</span></label>
+          <textarea class="form-control" rows="2" formControlName="reason" maxlength="255"></textarea>
+          @if (form.controls.reason.touched && form.controls.reason.invalid) {
+            <div class="text-danger small">Reason is required.</div>
+          }
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="saving">
+            @if (saving) { <span class="spinner-border spinner-border-sm me-1"></span> }
+            Submit
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Leave Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Days</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+          <tr><td colspan="8" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></td></tr>
+        } @else {
+          @for (lr of requests; track lr.leaveRequestId) {
+            <tr>
+              <td>{{ lr.employeeName }} <span class="text-muted small">({{ lr.employeeCode }})</span></td>
+              <td>{{ lr.leaveTypeName }}</td>
+              <td>{{ lr.startDate }}</td>
+              <td>{{ lr.endDate }}</td>
+              <td>{{ lr.numberOfDays }}</td>
+              <td class="text-truncate" style="max-width: 180px;" [title]="lr.reason">{{ lr.reason }}</td>
+              <td><span class="badge badge-status" [ngClass]="'badge-' + lr.status">{{ lr.status }}</span></td>
+              <td class="text-end text-nowrap">
+                @if (lr.status === 'PENDING') {
+                  <button class="btn btn-sm btn-outline-success me-1" (click)="setStatus(lr, 'APPROVED')">Approve</button>
+                  <button class="btn btn-sm btn-outline-danger me-1" (click)="setStatus(lr, 'REJECTED')">Reject</button>
+                  <button class="btn btn-sm btn-outline-secondary me-1" (click)="setStatus(lr, 'CANCELLED')">Cancel</button>
+                  <button class="btn btn-sm btn-outline-primary me-1" (click)="openEdit(lr)">Edit</button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="remove(lr)">Delete</button>
+                } @else if (lr.status === 'APPROVED') {
+                  <button class="btn btn-sm btn-outline-secondary" (click)="setStatus(lr, 'CANCELLED')">Cancel</button>
+                } @else {
+                  <span class="text-muted small">—</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="8" class="text-center text-muted py-4">No leave requests found.</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

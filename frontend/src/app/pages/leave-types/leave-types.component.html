@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="page-title mb-0">Leave Types</h2>
+  <button class="btn btn-primary btn-sm" (click)="openCreate()">
+    <i class="bi bi-plus-lg me-1"></i>Add Leave Type
+  </button>
+</div>
+
+@if (showForm) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ editingId ? 'Edit Leave Type' : 'New Leave Type' }}</h5>
+      <form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Code <span class="required-asterisk">*</span></label>
+          <input type="text" class="form-control" formControlName="leaveTypeCode" maxlength="20">
+          @if (form.controls.leaveTypeCode.touched && form.controls.leaveTypeCode.invalid) {
+            <div class="text-danger small">Code is required.</div>
+          }
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Name <span class="required-asterisk">*</span></label>
+          <input type="text" class="form-control" formControlName="leaveTypeName" maxlength="50">
+          @if (form.controls.leaveTypeName.touched && form.controls.leaveTypeName.invalid) {
+            <div class="text-danger small">Name is required.</div>
+          }
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Max Days/Year <span class="required-asterisk">*</span></label>
+          <input type="number" class="form-control" formControlName="maxDaysAllowed" min="1">
+          @if (form.controls.maxDaysAllowed.touched && form.controls.maxDaysAllowed.invalid) {
+            <div class="text-danger small">Must be at least 1.</div>
+          }
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" formControlName="active" id="ltActive">
+            <label class="form-check-label" for="ltActive">Active</label>
+          </div>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="saving">
+            @if (saving) { <span class="spinner-border spinner-border-sm me-1"></span> }
+            Save
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+          <th>Max Days / Year</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+          <tr><td colspan="5" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></td></tr>
+        } @else {
+          @for (lt of leaveTypes; track lt.leaveTypeId) {
+            <tr>
+              <td class="fw-semibold">{{ lt.leaveTypeCode }}</td>
+              <td>{{ lt.leaveTypeName }}</td>
+              <td>{{ lt.maxDaysAllowed }}</td>
+              <td>
+                @if (lt.active) {
+                  <span class="badge bg-success">Active</span>
+                } @else {
+                  <span class="badge bg-secondary">Inactive</span>
+                }
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="openEdit(lt)">Edit</button>
+                @if (lt.active) {
+                  <button class="btn btn-sm btn-outline-warning" (click)="deactivate(lt)">Deactivate</button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center text-muted py-4">No leave types found.</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

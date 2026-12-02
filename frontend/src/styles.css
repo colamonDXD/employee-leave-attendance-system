@@ -1,0 +1,63 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --brand-primary: #1f2d3d;
+  --brand-accent: #2563eb;
+}
+
+body {
+  background-color: #f4f6f9;
+}
+
+.page-title {
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.card {
+  border: none;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.07);
+}
+
+.stat-card {
+  border-radius: 0.6rem;
+}
+
+.stat-card .stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.table thead th {
+  background-color: #eef1f6;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+  border-bottom-width: 1px;
+}
+
+.badge-status {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+}
+
+.badge-PENDING { background-color: #f59f00; color: #fff; }
+.badge-APPROVED { background-color: #2f9e44; color: #fff; }
+.badge-REJECTED { background-color: #e03131; color: #fff; }
+.badge-CANCELLED { background-color: #868e96; color: #fff; }
+
+.badge-PRESENT { background-color: #2f9e44; color: #fff; }
+.badge-ABSENT { background-color: #e03131; color: #fff; }
+.badge-HALF_DAY { background-color: #f59f00; color: #fff; }
+.badge-ON_LEAVE { background-color: #1971c2; color: #fff; }
+
+.form-label {
+  font-weight: 500;
+  color: #334155;
+}
+
+.required-asterisk {
+  color: #e03131;
+}

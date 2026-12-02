@@ -1,0 +1,69 @@
+<div class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+    <div class="container-fluid px-3">
+      <span class="navbar-brand fw-semibold">
+        <i class="bi bi-calendar2-check me-2"></i>Leave &amp; Attendance Admin
+      </span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">
+              <i class="bi bi-speedometer2 me-1"></i>Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/departments" routerLinkActive="active">
+              <i class="bi bi-diagram-3 me-1"></i>Departments
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/employees" routerLinkActive="active">
+              <i class="bi bi-people me-1"></i>Employees
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/leave-types" routerLinkActive="active">
+              <i class="bi bi-card-list me-1"></i>Leave Types
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/leave-requests" routerLinkActive="active">
+              <i class="bi bi-envelope-paper me-1"></i>Leave Requests
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/attendance" routerLinkActive="active">
+              <i class="bi bi-clock-history me-1"></i>Attendance
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 app-main">
+    <div class="container-fluid px-3 px-md-4 py-4">
+      <router-outlet />
+    </div>
+  </main>
+
+  <footer class="app-footer text-center py-3 small">
+    Employee Leave and Attendance Administration System &middot; Domain: Human Resources
+  </footer>
+
+  <div class="toast-stack">
+    @for (notice of notifications.notices(); track notice.id) {
+      <div class="toast-item" [class.toast-success]="notice.type === 'success'"
+           [class.toast-error]="notice.type === 'error'"
+           [class.toast-info]="notice.type === 'info'">
+        <span>{{ notice.message }}</span>
+        <button type="button" class="btn-close btn-close-white ms-2" (click)="notifications.dismiss(notice.id)"></button>
+      </div>
+    }
+  </div>
+
+</div>

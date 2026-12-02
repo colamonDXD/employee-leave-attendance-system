@@ -1,0 +1,42 @@
+# Backend (Maven/Java)
+backend/target/
+*.class
+
+# Frontend (Angular/Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Local tooling downloaded during setup (Maven binary, Angular CLI cache, etc.)
+tools/
+
+# Local MySQL data directory / config (machine-specific, not part of the app)
+mysql-data/
+mysql-my.ini
+mysql-*.log
+jtmp/
+jimage-extract/
+
+# Backend run logs
+backend-run*.log
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Env files that might hold secrets
+.env
+.env.local
+
+# Unrelated items that happen to live in this same working directory
+# (other projects / downloads, not part of this app)
+/live_results/
+/obsidian-optune/
+/obsidian-optune-live.zip
+/obsidian-optune.zip
+
+# Claude Code session-local config (not part of the app)
+/.claude/

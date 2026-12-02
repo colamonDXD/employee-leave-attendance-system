@@ -1,0 +1,114 @@
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h2 class="page-title mb-0">Attendance</h2>
+  <div class="d-flex gap-2 align-items-center flex-wrap">
+    <select class="form-select form-select-sm" style="width: auto;" [(ngModel)]="filterEmployeeId" (ngModelChange)="onFilterChange()" name="empFilter">
+      <option [ngValue]="null">All Employees</option>
+      @for (e of employees; track e.employeeId) {
+        <option [ngValue]="e.employeeId">{{ e.fullName || (e.firstName + ' ' + e.lastName) }}</option>
+      }
+    </select>
+    <input type="date" class="form-control form-control-sm" style="width: auto;" [(ngModel)]="filterDate" (ngModelChange)="onFilterChange()" name="dateFilter">
+    <button class="btn btn-primary btn-sm" (click)="openCreate()">
+      <i class="bi bi-plus-lg me-1"></i>Mark Attendance
+    </button>
+  </div>
+</div>
+
+@if (showForm) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ editingId ? 'Edit Attendance' : 'Mark Attendance' }}</h5>
+      <form [formGroup]="form" (ngSubmit)="save()" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Employee <span class="required-asterisk">*</span></label>
+          <select class="form-select" formControlName="employeeId">
+            <option [ngValue]="null" disabled>Select employee</option>
+            @for (e of employees; track e.employeeId) {
+              <option [ngValue]="e.employeeId">{{ e.fullName || (e.firstName + ' ' + e.lastName) }}</option>
+            }
+          </select>
+          @if (form.controls.employeeId.touched && form.controls.employeeId.invalid) {
+            <div class="text-danger small">Required.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Date <span class="required-asterisk">*</span></label>
+          <input type="date" class="form-control" formControlName="attendanceDate">
+          @if (form.controls.attendanceDate.touched && form.controls.attendanceDate.invalid) {
+            <div class="text-danger small">Required.</div>
+          }
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Status <span class="required-asterisk">*</span></label>
+          <select class="form-select" formControlName="status">
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-md-3"></div>
+
+        <div class="col-md-3">
+          <label class="form-label">Check-in Time</label>
+          <input type="time" class="form-control" formControlName="checkInTime">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Check-out Time</label>
+          <input type="time" class="form-control" formControlName="checkOutTime">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Remarks</label>
+          <input type="text" class="form-control" formControlName="remarks" maxlength="255">
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="saving">
+            @if (saving) { <span class="spinner-border spinner-border-sm me-1"></span> }
+            Save
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Remarks</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+          <tr><td colspan="7" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary"></div></td></tr>
+        } @else {
+          @for (a of records; track a.attendanceId) {
+            <tr>
+              <td>{{ a.employeeName }} <span class="text-muted small">({{ a.employeeCode }})</span></td>
+              <td>{{ a.attendanceDate }}</td>
+              <td><span class="badge badge-status" [ngClass]="'badge-' + a.status">{{ a.status }}</span></td>
+              <td>{{ a.checkInTime || '-' }}</td>
+              <td>{{ a.checkOutTime || '-' }}</td>
+              <td class="text-truncate" style="max-width: 180px;" [title]="a.remarks || ''">{{ a.remarks || '-' }}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="openEdit(a)">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="remove(a)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="text-center text-muted py-4">No attendance records found.</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
